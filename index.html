@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Dev Challenge</title>
+    <style>
+        /* CSS - Desain Visual */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe4e1; /* Soft Pink */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: #d81b60;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.2);
+            border: 2px solid #f48fb1;
+            z-index: 10;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-yes {
+            background-color: #ec407a;
+            color: white;
+        }
+
+        #btn-yes:hover {
+            background-color: #d81b60;
+            transform: scale(1.1);
+        }
+
+        #btn-no {
+            background-color: #f48fb1;
+            color: white;
+            position: absolute; /* Dibutuhkan agar bisa berpindah tempat */
+        }
+
+        /* Stiker Bergerak */
+        .sticker {
+            position: absolute;
+            width: 100px;
+            pointer-events: none;
+        }
+
+        .sticker-1 { top: 10%; left: 10%; }
+        .sticker-2 { bottom: 15%; right: 10%; }
+        .sticker-3 { top: 20%; right: 15%; }
+
+        /* Modal Pesan Positif */
+        #message-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ff80ab;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stiker Bergerak (GIF bertema Sosmed/Teknologi) -->
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJndnNqcWphZmx3ZzB3eXNueWp4eXF4eHh4eHh4eHh4eHh4eHgmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXM/3oKIPEqDGUu4sK3Vni/giphy.gif" class="sticker sticker-1" alt="Like Sticker">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJndnNqcWphZmx3ZzB3eXNueWp4eXF4eHh4eHh4eHh4eHh4eHgmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXM/Lp9btigVeDXYOpYVpL/giphy.gif" class="sticker sticker-2" alt="Chat Sticker">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJndnNqcWphZmx3ZzB3eXNueWp4eXF4eHh4eHh4eHh4eHh4eHgmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXM/3o7TKVUn7iM8FMEU24/giphy.gif" class="sticker sticker-3" alt="Heart Sticker">
+
+    <div class="container" id="main-content">
+        <h1>Dev Social Media</h1>
+        <p>Apakah kamu siap menciptakan aplikasi media sosial yang berdampak positif bagi dunia?</p>
+        <div class="btn-container">
+            <button id="btn-yes" onclick="showPositiveMessage()">Iya!</button>
+            <button id="btn-no" onmouseover="moveButton()">Tidak</button>
+        </div>
+    </div>
+
+    <div id="message-box">
+        <h2>Luar Biasa! 🚀</h2>
+        <p>Dunia butuh inovator sepertimu. Mari bangun algoritma yang mendukung kesehatan mental dan koneksi yang tulus di media sosial!</p>
+        <button onclick="location.reload()" style="background: white; color: #ec407a; margin-top: 15px;">Mulai Lagi</button>
+    </div>
+
+    <script>
+        // JS - Logika Interaktif
+        const btnNo = document.getElementById('btn-no');
+        const messageBox = document.getElementById('message-box');
+        const mainContent = document.getElementById('main-content');
+
+        // Fungsi memindahkan tombol "Tidak" secara acak
+        function moveButton() {
+            // Menghitung batas layar agar tombol tidak keluar dari jendela
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        // Fungsi menampilkan pesan positif
+        function showPositiveMessage() {
+            mainContent.style.display = 'none';
+            messageBox.style.display = 'block';
+            
+            // Efek tambahan: Konfeti sederhana atau ganti warna latar
+            document.body.style.backgroundColor = '#f06292';
+        }
+    </script>
+</body>
+  </html>
